@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Outer metallic gold ring -->
+    <item>
+        <shape android:shape="oval">
+            <gradient
+                android:angle="135"
+                android:centerColor="#99E5C158"
+                android:endColor="#33FFFFFF"
+                android:startColor="#FFF6E098"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- Inner obsidian crest -->
+    <item
+        android:bottom="1.5dp"
+        android:left="1.5dp"
+        android:right="1.5dp"
+        android:top="1.5dp">
+        <shape android:shape="oval">
+            <gradient
+                android:angle="135"
+                android:endColor="#090E1C"
+                android:startColor="#1E2942"
+                android:type="linear" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Luminous border gradient -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="28dp" />
+            <gradient
+                android:angle="135"
+                android:centerColor="#1EFFFFFF"
+                android:endColor="#1AE5C158"
+                android:startColor="#55F6E098"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- Frosted obsidian interior -->
+    <item
+        android:bottom="1dp"
+        android:left="1dp"
+        android:right="1dp"
+        android:top="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="27dp" />
+            <gradient
+                android:angle="135"
+                android:endColor="#D90B1120"
+                android:startColor="#CC162038"
+                android:type="linear" />
+        </shape>
+    </item>
+</layer-list>

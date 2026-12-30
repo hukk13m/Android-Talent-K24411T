@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BMI Calculator</string>
+    <string name="title_bmi">BMI Calculator</string>
+    <string name="subtitle_bmi">Track &amp; check your health index</string>
+    <string name="gender_male">Male</string>
+    <string name="gender_female">Female</string>
+    <string name="height_label">Height (cm)</string>
+    <string name="height_hint">Enter height (e.g. 170)</string>
+    <string name="weight_label">Weight (kg)</string>
+    <string name="weight_hint">Enter weight (e.g. 65)</string>
+    <string name="btn_calculate">CALCULATE BMI</string>
+    <string name="btn_recalculate">RECALCULATE</string>
+    <string name="result_title">YOUR RESULT</string>
+    <string name="error_invalid_input">Please enter valid height and weight!</string>
+    <string name="error_zero_height">Height must be greater than 0!</string>
+    <string name="error_zero_weight">Weight must be greater than 0!</string>
+
+    <!-- BMI Status & Advice Strings -->
+    <string name="bmi_status_underweight">Underweight</string>
+    <string name="bmi_advice_underweight">You are underweight. Try to eat a nutrient-rich, calorie-balanced diet and exercise appropriately to improve your health.</string>
+    <string name="bmi_status_normal">Normal</string>
+    <string name="bmi_advice_normal">Congratulations! Your BMI is in the ideal range. Keep maintaining a balanced diet and regular physical activity.</string>
+    <string name="bmi_status_overweight">Overweight</string>
+    <string name="bmi_advice_overweight">You are slightly overweight. Try balancing your daily calorie intake and combining regular exercise to reach a healthy range.</string>
+    <string name="bmi_status_obese">Obese</string>
+    <string name="bmi_advice_obese">Your BMI is in the obese range. Consider a healthy meal plan, increased physical activity, and consulting a healthcare professional.</string>
+
+    <!-- Login Strings -->
+    <string name="login_badge">EXCLUSIVE ACCESS</string>
+    <string name="login_welcome">Welcome Back</string>
+    <string name="login_subtitle">Sign in to continue your health journey</string>
+    <string name="username_label">Username / Email</string>
+    <string name="username_hint">Enter your email or username</string>
+    <string name="password_label">Password</string>
+    <string name="password_hint">Enter your password</string>
+    <string name="remember_me">Remember me</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="btn_login">SIGN IN</string>
+    <string name="or_connect_with">Or continue with</string>
+    <string name="dont_have_account">Don\'t have an account?</string>
+    <string name="sign_up_now"> Sign up now</string>
+    <string name="login_success">Login successful!</string>
+    <string name="login_empty_error">Please fill in all login fields!</string>
+    <string name="social_google">Google</string>
+    <string name="social_facebook">Facebook</string>
+    <string name="msg_forgot_password_dev">Password recovery is under development!</string>
+    <string name="msg_google_login_success">Google login successful!</string>
+    <string name="msg_facebook_login_success">Facebook login successful!</string>
+    <string name="msg_navigate_sign_up">Navigating to Sign Up screen!</string>
+
+    <!-- About Us Strings -->
+    <string name="about_title">ABOUT US</string>
+    <string name="about_badge">STUDENT • TALENT K24411T</string>
+    <string name="about_name">Nguyễn Đình Huy</string>
+    <string name="about_role">E-Commerce • Faculty of IS</string>
+    <string name="about_mssv_label">Student ID</string>
+    <string name="about_mssv_value">K244111403</string>
+    <string name="about_major_label">Major</string>
+    <string name="about_major_short">E-Commerce</string>
+    <string name="about_major_full">Electronic Commerce (E-Commerce)</string>
+    <string name="about_faculty_label">Faculty</string>
+    <string name="about_faculty_short">IS</string>
+    <string name="about_faculty_full">Information Systems (IS)</string>
+    <string name="about_section_profile">STUDENT INFORMATION</string>
+    <string name="about_fullname_label">Full name</string>
+    <string name="about_mssv_full_label">Student ID</string>
+    <string name="about_major_full_label">Major</string>
+    <string name="about_faculty_full_label">Faculty</string>
+    <string name="about_section_bio">ABOUT &amp; FOCUS</string>
+    <string name="about_bio_text">E-Commerce student at the Faculty of Information Systems (IS). Passionate about combining digital business thinking with modern mobile app development to build refined and practical user experiences.</string>
+    <string name="about_skill_android">Android Dev</string>
+    <string name="about_skill_ecom">E-Commerce</string>
+    <string name="about_skill_uiux">UI/UX Design</string>
+    <string name="about_btn_back">BACK</string>
+    <string name="about_copied_mssv">Copied Student ID: K244111403</string>
+    <string name="about_footer">© 2026 Nguyễn Đình Huy • Talent K24411T</string>
+    <string name="STR_CalculatorApplication">Calculator</string>
+    <string name="str_amount_tax">Personal Tax Calculator</string>
+    <string name="str_salary">GROSS SALARY (VND/month)</string>
+    <string name="str_salary_net">NET SALARY RECEIVED</string>
+    <string name="str_close">CLOSE</string>
+    <string name="str_tax_simple">TAX SIMPLE</string>
+    <string name="str_tax_full_topping">TAX FULL TOPPING</string>
+    <string name="str_tax_amount">PIT TAX PAYABLE</string>
+    <string name="str_dependents">NUMBER OF DEPENDENTS</string>
+    <string name="str_dependents_hint">Enter dependents (e.g. 6)</string>
+    <string name="str_dependents_note">Includes elderly parents, kids under 18</string>
+    <string name="str_insurance">Compulsory Insurance (10.5%)</string>
+    <string name="str_deductions">Family Deductions</string>
+    <string name="str_taxable_income">Taxable Income (TNTT)</string>
+    <string name="str_breakdown_title">TAX &amp; DEDUCTION BREAKDOWN</string>
+    <string name="str_ask_for_close">Are you sure you want to exit</string>
+    <string name="str_say_yes">YES</string>
+    <string name="str_say_no">No</string>
+
+    <!-- Windows 11 Standard Calculator Strings -->
+    <string name="calc_standard">Standard</string>
+    <string name="calc_menu">Menu</string>
+    <string name="calc_keep_on">Keep screen on</string>
+    <string name="calc_keep_on_enabled">Keep screen on enabled</string>
+    <string name="calc_keep_on_disabled">Keep screen on disabled</string>
+    <string name="calc_history">History</string>
+    <string name="calc_history_empty">There\'s no history yet.</string>
+    <string name="calc_clear_history">Clear history</string>
+    <string name="calc_memory">Memory</string>
+    <string name="calc_clear_memory">Clear memory</string>
+    <string name="calc_backspace">Backspace</string>
+
+    <!-- Tax Enhanced Strings -->
+    <string name="tax_badge">VIETNAM PIT • 7 PROGRESSIVE TIERS</string>
+    <string name="tax_effective_rate">Effective Tax Rate</string>
+    <string name="tax_gross_label">Gross Salary</string>
+    <string name="tax_mode_full">FULL DEDUCTIONS</string>
+    <string name="tax_mode_simple">SIMPLE MODE</string>
+    <string name="tax_empty_salary_error">Please enter your gross salary!</string>
+    <string name="tax_invalid_salary_error">Invalid salary amount!</string>
+
+    <!-- Simple Math & Hub Menu Strings -->
+    <string name="simple_math_title">Simple Math</string>
+    <string name="simple_math_result_label">RESULT</string>
+    <string name="simple_math_error_input">Please enter both numbers A and B!</string>
+    <string name="simple_math_error_div_zero">Cannot divide by 0</string>
+    <string name="menu_hub_title">Utility Suite</string>
+    <string name="menu_hub_subtitle">Select a screen to open and test</string>
+    <string name="menu_login">Login (Luxury UI)</string>
+    <string name="menu_bmi">BMI Calculator</string>
+    <string name="menu_simple_math">Simple Math</string>
+    <string name="menu_about_us">About Us</string>
+
+</resources>

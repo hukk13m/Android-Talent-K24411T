@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Calculatrice IMC</string>
+    <string name="title_bmi">Calculatrice IMC</string>
+    <string name="subtitle_bmi">Suivez &amp; vérifiez votre indice de santé</string>
+    <string name="gender_male">Homme</string>
+    <string name="gender_female">Femme</string>
+    <string name="height_label">Taille (cm)</string>
+    <string name="height_hint">Entrez la taille (ex : 170)</string>
+    <string name="weight_label">Poids (kg)</string>
+    <string name="weight_hint">Entrez le poids (ex : 65)</string>
+    <string name="btn_calculate">CALCULER L\'IMC</string>
+    <string name="btn_recalculate">RECALCULER</string>
+    <string name="result_title">VOTRE RÉSULTAT</string>
+    <string name="error_invalid_input">Veuillez saisir une taille et un poids valides !</string>
+    <string name="error_zero_height">La taille doit être supérieure à 0 !</string>
+    <string name="error_zero_weight">Le poids doit être supérieur à 0 !</string>
+
+    <!-- BMI Status & Advice Strings -->
+    <string name="bmi_status_underweight">Insuffisance pondérale</string>
+    <string name="bmi_advice_underweight">Vous êtes en insuffisance pondérale. Adoptez une alimentation riche en nutriments et pratiquez une activité physique adaptée.</string>
+    <string name="bmi_status_normal">Normal</string>
+    <string name="bmi_advice_normal">Félicitations ! Votre IMC est idéal. Continuez à maintenir une alimentation équilibrée et une activité physique régulière.</string>
+    <string name="bmi_status_overweight">Surpoids</string>
+    <string name="bmi_advice_overweight">Vous êtes en léger surpoids. Équilibrez votre apport calorique quotidien et combinez-le avec de l\'exercice régulier.</string>
+    <string name="bmi_status_obese">Obésité</string>
+    <string name="bmi_advice_obese">Votre IMC indique une obésité. Pensez à un plan alimentaire adapté, plus d\'activité physique et à consulter un professionnel.</string>
+
+    <!-- Login Strings -->
+    <string name="login_badge">ACCÈS EXCLUSIF</string>
+    <string name="login_welcome">Bon retour</string>
+    <string name="login_subtitle">Connectez-vous pour poursuivre votre parcours santé</string>
+    <string name="username_label">Nom d\'utilisateur / E-mail</string>
+    <string name="username_hint">Entrez votre e-mail ou identifiant</string>
+    <string name="password_label">Mot de passe</string>
+    <string name="password_hint">Entrez votre mot de passe</string>
+    <string name="remember_me">Se souvenir de moi</string>
+    <string name="forgot_password">Mot de passe oublié ?</string>
+    <string name="btn_login">SE CONNECTER</string>
+    <string name="or_connect_with">Ou continuer avec</string>
+    <string name="dont_have_account">Pas encore de compte ?</string>
+    <string name="sign_up_now"> S\'inscrire</string>
+    <string name="login_success">Connexion réussie !</string>
+    <string name="login_empty_error">Veuillez remplir tous les champs de connexion !</string>
+    <string name="social_google">Google</string>
+    <string name="social_facebook">Facebook</string>
+    <string name="msg_forgot_password_dev">La récupération du mot de passe est en développement !</string>
+    <string name="msg_google_login_success">Connexion Google réussie !</string>
+    <string name="msg_facebook_login_success">Connexion Facebook réussie !</string>
+    <string name="msg_navigate_sign_up">Redirection vers l\'écran d\'inscription !</string>
+
+    <!-- About Us Strings -->
+    <string name="about_title">À PROPOS</string>
+    <string name="about_badge">ÉTUDIANT • TALENT K24411T</string>
+    <string name="about_name">Nguyễn Đình Huy</string>
+    <string name="about_role">E-Commerce • Faculté des SI</string>
+    <string name="about_mssv_label">ID Étudiant</string>
+    <string name="about_mssv_value">K244111403</string>
+    <string name="about_major_label">Filière</string>
+    <string name="about_major_short">E-Commerce</string>
+    <string name="about_major_full">Commerce électronique (E-Commerce)</string>
+    <string name="about_faculty_label">Faculté</string>
+    <string name="about_faculty_short">SI</string>
+    <string name="about_faculty_full">Systèmes d\'information (SI)</string>
+    <string name="about_section_profile">INFORMATIONS ÉTUDIANT</string>
+    <string name="about_fullname_label">Nom complet</string>
+    <string name="about_mssv_full_label">Numéro d\'étudiant</string>
+    <string name="about_major_full_label">Spécialité</string>
+    <string name="about_faculty_full_label">Faculté</string>
+    <string name="about_section_bio">PRÉSENTATION &amp; OBJECTIFS</string>
+    <string name="about_bio_text">Étudiant en E-Commerce à la Faculté des Systèmes d\'information (SI). Passionné par la combinaison du business numérique et du développement mobile moderne.</string>
+    <string name="about_skill_android">Android Dev</string>
+    <string name="about_skill_ecom">E-Commerce</string>
+    <string name="about_skill_uiux">UI/UX Design</string>
+    <string name="about_btn_back">RETOUR</string>
+    <string name="about_copied_mssv">Numéro d\'étudiant copié : K244111403</string>
+    <string name="about_footer">© 2026 Nguyễn Đình Huy • Talent K24411T</string>
+    <string name="STR_CalculatorApplication">Calculatrice</string>
+    <string name="str_amount_tax">Calculateur d\'impôt sur le revenu</string>
+    <string name="str_salary">SALAIRE BRUT (VND/mois)</string>
+    <string name="str_salary_net">SALAIRE NET REÇU</string>
+    <string name="str_tax_simple">IMPÔT SIMPLE</string>
+    <string name="str_tax_full_topping">IMPÔT FULL TOPPING</string>
+    <string name="str_tax_amount">IMPÔT SUR LE REVENU À PAYER</string>
+    <string name="str_dependents">NOMBRE DE PERSONNES À CHARGE</string>
+    <string name="str_dependents_hint">Entrez le nombre de personnes (ex: 6)</string>
+    <string name="str_dependents_note">Parents âgés et enfants de moins de 18 ans</string>
+    <string name="str_insurance">Assurance obligatoire (10.5%)</string>
+    <string name="str_deductions">Déductions familiales</string>
+    <string name="str_taxable_income">Revenu imposable</string>
+    <string name="str_breakdown_title">DÉTAIL DES DÉDUCTIONS ET IMPÔTS</string>
+    <string name="str_close">CLOSE</string>
+    <string name="str_ask_for_close">Are you sure you want to exit</string>
+    <string name="str_say_yes">OUI</string>
+    <string name="str_say_no">Non</string>
+
+    <!-- Windows 11 Standard Calculator Strings -->
+    <string name="calc_standard">Standard</string>
+    <string name="calc_menu">Menu</string>
+    <string name="calc_keep_on">Garder l\'écran allumé</string>
+    <string name="calc_keep_on_enabled">Écran maintenu allumé</string>
+    <string name="calc_keep_on_disabled">Veille automatique rétablie</string>
+    <string name="calc_history">Historique</string>
+    <string name="calc_history_empty">Aucun historique pour le moment.</string>
+    <string name="calc_clear_history">Effacer l\'historique</string>
+    <string name="calc_memory">Mémoire</string>
+    <string name="calc_clear_memory">Effacer la mémoire</string>
+    <string name="calc_backspace">Retour arrière</string>
+
+    <!-- Tax Enhanced Strings -->
+    <string name="tax_badge">IMPÔT VIETNAM • 7 TRANCHES</string>
+    <string name="tax_effective_rate">Taux effectif</string>
+    <string name="tax_gross_label">Salaire brut</string>
+    <string name="tax_mode_full">COMPLET</string>
+    <string name="tax_mode_simple">SIMPLE</string>
+    <string name="tax_empty_salary_error">Veuillez saisir votre salaire brut !</string>
+    <string name="tax_invalid_salary_error">Montant de salaire invalide !</string>
+
+    <!-- Simple Math & Hub Menu Strings -->
+    <string name="simple_math_title">Calcul simple</string>
+    <string name="simple_math_result_label">RÉSULTAT</string>
+    <string name="simple_math_error_input">Veuillez saisir les nombres A et B !</string>
+    <string name="simple_math_error_div_zero">Division par 0 impossible</string>
+    <string name="menu_hub_title">Suite d\'outils</string>
+    <string name="menu_hub_subtitle">Sélectionnez un écran à ouvrir</string>
+    <string name="menu_login">Connexion (Luxury UI)</string>
+    <string name="menu_bmi">Calculatrice IMC</string>
+    <string name="menu_simple_math">Calcul simple</string>
+    <string name="menu_about_us">À propos</string>
+</resources>

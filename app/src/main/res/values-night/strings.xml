@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="str_amount_tax">Personal Tax Calculator</string>
+    <string name="str_salary">GROSS SALARY (VND/month)</string>
+    <string name="str_salary_net">NET SALARY RECEIVED</string>
+    <string name="str_tax_simple">TAX SIMPLE</string>
+    <string name="str_tax_full_topping">TAX FULL TOPPING</string>
+    <string name="str_tax_amount">PIT TAX PAYABLE</string>
+    <string name="str_dependents">NUMBER OF DEPENDENTS</string>
+    <string name="str_dependents_hint">Enter dependents (e.g. 6)</string>
+    <string name="str_dependents_note">Includes elderly parents, kids under 18</string>
+    <string name="str_insurance">Compulsory Insurance (10.5%)</string>
+    <string name="str_deductions">Family Deductions</string>
+    <string name="str_taxable_income">Taxable Income (TNTT)</string>
+    <string name="str_breakdown_title">TAX &amp; DEDUCTION BREAKDOWN</string>
+    <string name="str_close">CLOSE</string>
+    <string name="str_ask_for_close">Are you sure you want to exit</string>
+    <string name="str_say_yes">YES</string>
+    <string name="str_say_no">No</string>
+</resources>

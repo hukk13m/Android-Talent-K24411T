@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="yellow">#FFEB3B</color>
+    <color name="pink">#FF00CC</color>
+    <color name="purple">#9500FF</color>
+
+
+
+
+    <color name="bg_main">#F8FAFC</color>
+    <color name="primary">#4F46E5</color>
+    <color name="primary_dark">#3730A3</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="card_border">#E2E8F0</color>
+
+    <color name="bmi_underweight">#3B82F6</color>
+    <color name="bmi_normal">#10B981</color>
+    <color name="bmi_overweight">#F59E0B</color>
+    <color name="bmi_obese">#EF4444</color>
+
+    <color name="gender_selected_bg">#EEF2FF</color>
+    <color name="gender_selected_stroke">#4F46E5</color>
+    <color name="gender_unselected_bg">#FFFFFF</color>
+    <color name="gender_unselected_stroke">#E2E8F0</color>
+    <!-- Luxury Login & Theme Colors (Obsidian Midnight & Champagne Gold) -->
+    <color name="login_bg">#070B14</color>
+    <color name="login_bg_mid">#0E1528</color>
+    <color name="login_bg_end">#090D19</color>
+    <color name="login_card_bg">#B3111827</color>
+    <color name="login_primary">#E5C158</color>
+    <color name="login_primary_dark">#B88926</color>
+    <color name="login_accent">#F6E098</color>
+    <color name="login_text_primary">#F8FAFC</color>
+    <color name="login_text_secondary">#94A3B8</color>
+    <color name="login_text_hint">#64748B</color>
+    <color name="login_text_on_gold">#0A0F1C</color>
+    <color name="login_input_bg">#800B1120</color>
+    <color name="login_input_stroke_default">#2EFFFFFF</color>
+    <color name="login_input_stroke_focused">#E5C158</color>
+    <color name="login_error">#FB7185</color>
+    <color name="social_btn_bg">#1AFFFFFF</color>
+    <color name="social_btn_border">#26FFFFFF</color>
+    <color name="divider_color">#26FFFFFF</color>
+    <color name="orb_indigo">#554F46E5</color>
+    <color name="orb_gold">#40E5C158</color>
+    <color name="orb_cyan">#3338BDF8</color>
+</resources>

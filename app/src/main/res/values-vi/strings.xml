@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tính Chỉ Số BMI</string>
+    <string name="title_bmi">Tính Chỉ Số BMI</string>
+    <string name="subtitle_bmi">Theo dõi &amp; kiểm tra chỉ số sức khỏe của bạn</string>
+    <string name="gender_male">Nam</string>
+    <string name="gender_female">Nữ</string>
+    <string name="height_label">Chiều cao (cm)</string>
+    <string name="height_hint">Nhập chiều cao (ví dụ: 170)</string>
+    <string name="weight_label">Cân nặng (kg)</string>
+    <string name="weight_hint">Nhập cân nặng (ví dụ: 65)</string>
+    <string name="btn_calculate">TÍNH CHỈ SỐ BMI</string>
+    <string name="btn_recalculate">TÍNH LẠI</string>
+    <string name="result_title">KẾT QUẢ CỦA BẠN</string>
+    <string name="error_invalid_input">Vui lòng nhập đầy đủ và chính xác chiều cao, cân nặng!</string>
+    <string name="error_zero_height">Chiều cao phải lớn hơn 0!</string>
+    <string name="error_zero_weight">Cân nặng phải lớn hơn 0!</string>
+
+    <!-- BMI Status & Advice Strings -->
+    <string name="bmi_status_underweight">Thiếu Cân (Gầy)</string>
+    <string name="bmi_advice_underweight">Bạn đang bị thiếu cân. Hãy bổ sung dinh dưỡng giàu calo, tăng cường khẩu phần ăn và luyện tập thể thao phù hợp để cải thiện thể trạng.</string>
+    <string name="bmi_status_normal">Bình Thường</string>
+    <string name="bmi_advice_normal">Chúc mừng! Chỉ số BMI của bạn ở mức lý tưởng. Hãy tiếp tục duy trì chế độ ăn uống cân bằng và rèn luyện thể chất thường xuyên.</string>
+    <string name="bmi_status_overweight">Thừa Cân</string>
+    <string name="bmi_advice_overweight">Bạn đang trong tình trạng thừa cân nhẹ. Hãy cân đối lượng calo tiêu thụ hàng ngày và kết hợp rèn luyện thể thao để đưa chỉ số về mức chuẩn.</string>
+    <string name="bmi_status_obese">Béo Phì</string>
+    <string name="bmi_advice_obese">Bạn đang ở mức béo phì. Cần lập kế hoạch ăn uống khoa học, tăng cường vận động và có thể tham khảo ý kiến chuyên gia để giảm cân an toàn.</string>
+
+    <!-- Login Strings -->
+    <string name="login_badge">TRUY CẬP ĐẶC QUYỀN</string>
+    <string name="login_welcome">Chào mừng trở lại</string>
+    <string name="login_subtitle">Đăng nhập để tiếp tục hành trình sức khỏe của bạn</string>
+    <string name="username_label">Tên đăng nhập / Email</string>
+    <string name="username_hint">Nhập email hoặc tên tài khoản</string>
+    <string name="password_label">Mật khẩu</string>
+    <string name="password_hint">Nhập mật khẩu của bạn</string>
+    <string name="remember_me">Ghi nhớ đăng nhập</string>
+    <string name="forgot_password">Quên mật khẩu?</string>
+    <string name="btn_login">ĐĂNG NHẬP</string>
+    <string name="or_connect_with">Hoặc đăng nhập bằng</string>
+    <string name="dont_have_account">Chưa có tài khoản?</string>
+    <string name="sign_up_now"> Đăng ký ngay</string>
+    <string name="login_success">Đăng nhập thành công!</string>
+    <string name="login_empty_error">Vui lòng điền đầy đủ thông tin đăng nhập!</string>
+    <string name="social_google">Google</string>
+    <string name="social_facebook">Facebook</string>
+    <string name="msg_forgot_password_dev">Tính năng khôi phục mật khẩu đang phát triển!</string>
+    <string name="msg_google_login_success">Đăng nhập Google thành công!</string>
+    <string name="msg_facebook_login_success">Đăng nhập Facebook thành công!</string>
+    <string name="msg_navigate_sign_up">Chuyển sang màn hình Đăng ký!</string>
+
+    <!-- About Us Strings -->
+    <string name="about_title">GIỚI THIỆU</string>
+    <string name="about_badge">SINH VIÊN • TALENT K24411T</string>
+    <string name="about_name">Nguyễn Đình Huy</string>
+    <string name="about_role">E-Commerce • Khoa HTTT</string>
+    <string name="about_mssv_label">MSSV</string>
+    <string name="about_mssv_value">K244111403</string>
+    <string name="about_major_label">Ngành</string>
+    <string name="about_major_short">E-Commerce</string>
+    <string name="about_major_full">Thương mại điện tử (E-Commerce)</string>
+    <string name="about_faculty_label">Khoa</string>
+    <string name="about_faculty_short">HTTT</string>
+    <string name="about_faculty_full">Hệ thống thông tin (HTTT)</string>
+    <string name="about_section_profile">THÔNG TIN SINH VIÊN</string>
+    <string name="about_fullname_label">Họ và tên</string>
+    <string name="about_mssv_full_label">Mã số sinh viên (MSSV)</string>
+    <string name="about_major_full_label">Chuyên ngành</string>
+    <string name="about_faculty_full_label">Khoa trực thuộc</string>
+    <string name="about_section_bio">GIỚI THIỆU &amp; ĐỊNH HƯỚNG</string>
+    <string name="about_bio_text">Sinh viên chuyên ngành Thương mại điện tử (E-Commerce) thuộc Khoa Hệ thống thông tin (HTTT). Đam mê kết hợp tư duy kinh doanh số với công nghệ phát triển ứng dụng di động hiện đại, hướng tới tạo ra những trải nghiệm người dùng tinh tế và giá trị thực tiễn.</string>
+    <string name="about_skill_android">Android Dev</string>
+    <string name="about_skill_ecom">E-Commerce</string>
+    <string name="about_skill_uiux">UI/UX Design</string>
+    <string name="about_btn_back">QUAY LẠI</string>
+    <string name="about_copied_mssv">Đã sao chép MSSV: K244111403</string>
+    <string name="about_footer">© 2026 Nguyễn Đình Huy • Talent K24411T</string>
+    <string name="STR_CalculatorApplication">Máy tính bỏ túi</string>
+    <string name="str_amount_tax">Tính Thuế Thu Nhập Cá Nhân</string>
+    <string name="str_salary">MỨC LƯƠNG GROSS (VNĐ/tháng)</string>
+    <string name="str_salary_net">THU NHẬP LƯƠNG NET THỰC NHẬN</string>
+    <string name="str_tax_simple">THUẾ ĐƠN GIẢN</string>
+    <string name="str_tax_full_topping">THUẾ FULL TOPPING</string>
+    <string name="str_tax_amount">TIỀN THUẾ TNCN PHẢI NỘP</string>
+    <string name="str_dependents">SỐ NGƯỜI PHỤ THUỘC (GIA CẢNH)</string>
+    <string name="str_dependents_hint">Nhập số người phụ thuộc (VD: 6)</string>
+    <string name="str_dependents_note">Bố mẹ quá tuổi LĐ + con dưới 18 tuổi</string>
+    <string name="str_insurance">Bảo hiểm bắt buộc (10.5%)</string>
+    <string name="str_deductions">Giảm trừ gia cảnh (Bản thân + NPT)</string>
+    <string name="str_taxable_income">Thu nhập tính thuế (TNTT)</string>
+    <string name="str_breakdown_title">CHI TIẾT GIẢM TRỪ &amp; NGHĨA VỤ THUẾ</string>
+    <string name="str_close">ĐÓNG</string>
+    <string name="str_ask_for_close">Bạn có chắc chắn muốn thoát không?</string>
+    <string name="str_say_yes">CÓ</string>
+    <string name="str_say_no">Không</string>
+
+    <!-- Windows 11 Standard Calculator Strings -->
+    <string name="calc_standard">Standard</string>
+    <string name="calc_menu">Menu</string>
+    <string name="calc_keep_on">Giữ sáng màn hình</string>
+    <string name="calc_keep_on_enabled">Đã bật giữ sáng màn hình</string>
+    <string name="calc_keep_on_disabled">Đã tắt giữ sáng màn hình</string>
+    <string name="calc_history">Lịch sử tính</string>
+    <string name="calc_history_empty">Chưa có lịch sử tính toán.</string>
+    <string name="calc_clear_history">Xóa lịch sử</string>
+    <string name="calc_memory">Bộ nhớ (Memory)</string>
+    <string name="calc_clear_memory">Xóa bộ nhớ</string>
+    <string name="calc_backspace">Xóa ký tự</string>
+
+    <!-- Tax Enhanced Strings -->
+    <string name="tax_badge">THUẾ TNCN VIỆT NAM • 7 BẬC LŨY TIẾN</string>
+    <string name="tax_effective_rate">Thuế suất thực tế</string>
+    <string name="tax_gross_label">Lương Gross</string>
+    <string name="tax_mode_full">ĐẦY ĐỦ</string>
+    <string name="tax_mode_simple">ĐƠN GIẢN</string>
+    <string name="tax_empty_salary_error">Vui lòng nhập mức lương Gross!</string>
+    <string name="tax_invalid_salary_error">Mức lương không hợp lệ!</string>
+
+    <!-- Simple Math & Hub Menu Strings -->
+    <string name="simple_math_title">Phép tính đơn giản</string>
+    <string name="simple_math_result_label">KẾT QUẢ</string>
+    <string name="simple_math_error_input">Vui lòng nhập đầy đủ số A và B!</string>
+    <string name="simple_math_error_div_zero">Không thể chia cho 0</string>
+    <string name="menu_hub_title">Bộ Công Cụ Tiện Ích</string>
+    <string name="menu_hub_subtitle">Chọn màn hình bạn muốn mở và trải nghiệm</string>
+    <string name="menu_login">Đăng nhập (Luxury UI)</string>
+    <string name="menu_bmi">Tính chỉ số BMI</string>
+    <string name="menu_simple_math">Phép tính đơn giản</string>
+    <string name="menu_about_us">Giới thiệu (About Us)</string>
+
+</resources>

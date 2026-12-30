@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Outer champagne gold metallic gradient ring -->
+    <item>
+        <shape android:shape="oval">
+            <gradient
+                android:angle="135"
+                android:centerColor="#E5C158"
+                android:endColor="#99B88926"
+                android:startColor="#FFF8E5A8"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- Inner dark gap separating ring from portrait -->
+    <item
+        android:bottom="3dp"
+        android:left="3dp"
+        android:right="3dp"
+        android:top="3dp">
+        <shape android:shape="oval">
+            <solid android:color="#0C1324" />
+        </shape>
+    </item>
+</layer-list>

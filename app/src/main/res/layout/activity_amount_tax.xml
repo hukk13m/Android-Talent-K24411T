@@ -5,36 +5,8 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_login_luxury"
+    android:background="#0B0B0D"
     tools:context=".AmountTaxActivity">
-
-    <!-- Ambient Aurora Glow Orbs -->
-    <View
-        android:id="@+id/orbIndigo"
-        android:layout_width="300dp"
-        android:layout_height="300dp"
-        android:layout_gravity="top|start"
-        android:layout_marginStart="-100dp"
-        android:layout_marginTop="-90dp"
-        android:background="@drawable/bg_orb_indigo" />
-
-    <View
-        android:id="@+id/orbGold"
-        android:layout_width="280dp"
-        android:layout_height="280dp"
-        android:layout_gravity="top|end"
-        android:layout_marginTop="40dp"
-        android:layout_marginEnd="-110dp"
-        android:background="@drawable/bg_orb_gold" />
-
-    <View
-        android:id="@+id/orbCyan"
-        android:layout_width="240dp"
-        android:layout_height="240dp"
-        android:layout_gravity="bottom|start"
-        android:layout_marginStart="-70dp"
-        android:layout_marginBottom="-70dp"
-        android:background="@drawable/bg_orb_cyan" />
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollContainer"
@@ -48,119 +20,355 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingHorizontal="20dp"
+            android:paddingHorizontal="18dp"
             android:paddingTop="14dp"
             android:paddingBottom="28dp">
 
-            <!-- Top Bar -->
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <!-- Smart Taxer Greeting Header -->
+            <LinearLayout
                 android:id="@+id/layoutTopBar"
                 android:layout_width="match_parent"
-                android:layout_height="48dp">
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-                <ImageButton
-                    android:id="@+id/btnBackTax"
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
-                    android:background="@drawable/bg_circle_glass_btn"
-                    android:contentDescription="@string/about_btn_back"
-                    android:padding="10dp"
-                    android:scaleType="centerInside"
-                    android:src="@drawable/ic_back_arrow"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/tvTaxHeader"
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="12dp"
-                    android:ellipsize="end"
-                    android:gravity="center"
-                    android:letterSpacing="0.06"
-                    android:maxLines="1"
-                    android:text="@string/str_amount_tax"
-                    android:textColor="@color/login_text_primary"
-                    android:textSize="15sp"
-                    android:textStyle="bold"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-            <!-- Badge -->
-            <TextView
-                android:id="@+id/tvTaxBadge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/bg_luxury_badge"
-                android:letterSpacing="0.14"
-                android:paddingHorizontal="14dp"
-                android:paddingVertical="5dp"
-                android:text="@string/tax_badge"
-                android:textColor="@color/login_accent"
-                android:textSize="10sp"
-                android:textStyle="bold" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/taxer_greeting"
+                        android:textColor="#8E8E93"
+                        android:textSize="12.5sp" />
 
-            <!-- Input Glass Card -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/taxer_user_wave"
+                        android:textColor="#FFFFFF"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Avatar + Bell / Close Pill (Matches Smart Taxer top-right) -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_taxer_pill"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="5dp"
+                    android:paddingEnd="8dp">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/imgTaxerAvatar"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:contentDescription="@string/about_name"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/img_avatar_huy"
+                        app:shapeAppearanceOverlay="@style/CircleImageView" />
+
+                    <ImageButton
+                        android:id="@+id/btnBackTax"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:layout_marginStart="4dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/str_close"
+                        android:padding="6dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_taxer_bell" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Hero Dark Card: Net Income + Tax Summary + Mode Pill -->
             <LinearLayout
-                android:id="@+id/cardTaxInput"
+                android:id="@+id/cardTaxResult"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:background="@drawable/bg_glass_card"
-                android:elevation="10dp"
+                android:background="@drawable/bg_taxer_hero_card"
                 android:orientation="vertical"
                 android:padding="20dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:letterSpacing="0.1"
-                    android:text="@string/str_salary"
-                    android:textColor="@color/login_primary"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+                    android:text="@string/taxer_net_income"
+                    android:textColor="#A1A1AA"
+                    android:textSize="13sp" />
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilSalary"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                <TextView
+                    android:id="@+id/txtNetSalary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    app:boxBackgroundColor="@color/login_input_bg"
-                    app:boxCornerRadiusBottomEnd="14dp"
-                    app:boxCornerRadiusBottomStart="14dp"
-                    app:boxCornerRadiusTopEnd="14dp"
-                    app:boxCornerRadiusTopStart="14dp"
-                    app:boxStrokeColor="@color/selector_login_input_stroke"
-                    app:boxStrokeErrorColor="@color/login_error"
-                    app:boxStrokeWidth="1dp"
-                    app:boxStrokeWidthFocused="1.5dp"
-                    app:cursorColor="@color/login_primary"
-                    app:errorTextColor="@color/login_error"
-                    app:suffixText="VNĐ"
-                    app:suffixTextColor="@color/login_accent">
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="#FFFFFF"
+                    android:textSize="30sp"
+                    android:textStyle="bold"
+                    tools:text="68,665,500 ₫" />
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/edtSalary"
-                        android:layout_width="match_parent"
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:imeOptions="actionNext"
-                        android:inputType="number"
-                        android:maxLines="1"
-                        android:paddingVertical="14dp"
-                        android:text="80000000"
-                        android:textColor="@color/login_text_primary"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
-                <!-- Quick Salary Preset Chips -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/taxer_tax_summary"
+                            android:textColor="#A1A1AA"
+                            android:textSize="12.5sp" />
+
+                        <TextView
+                            android:id="@+id/txtTaxAmount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:fontFamily="sans-serif-medium"
+                            android:textColor="#FFFFFF"
+                            android:textSize="21sp"
+                            android:textStyle="bold"
+                            tools:text="6,088,500 ₫" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvModeTag"
+                        android:layout_width="wrap_content"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_taxer_pill"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:paddingHorizontal="14dp"
+                        android:textColor="#E4E4E7"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        tools:text="Full Topping ▾" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Smart Taxer Ratio & Layered Coral Area Chart -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/taxer_take_home_label"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtEffectiveRate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:background="@drawable/bg_taxer_pill"
+                    android:gravity="center"
+                    android:paddingHorizontal="12dp"
+                    android:textColor="#D4D4D8"
+                    android:textSize="11.5sp"
+                    tools:text="Tax 7.6%" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="10dp"
+                android:background="#1E1E24" />
+
+            <TextView
+                android:id="@+id/txtNetRatioPercent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="#FFFFFF"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                tools:text="85.8%" />
+
+            <com.nguyendinhhuy.talent_k24411T.ui.TaxProgressChartView
+                android:id="@+id/taxChartView"
+                android:layout_width="match_parent"
+                android:layout_height="154dp"
+                android:layout_marginTop="2dp" />
+
+            <!-- Dual Breakdown Cards (Coral Left + Light Platinum Right — Matches Smart Taxer Bottom) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/str_breakdown_title"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/cardTaxBreakdown"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <!-- Left Coral Card: PIT Tax & Taxable Income -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_taxer_coral_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/taxer_pit_card_title"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txtCardTaxOutflow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="#FDE8E3"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        tools:text="-6,088,500 ₫ ↗" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="@string/str_taxable_income"
+                        android:textColor="#FAD4CC"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/txtBreakdownTaxable"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        tools:text="37,354,000 ₫" />
+                </LinearLayout>
+
+                <!-- Right Light Platinum Card: Insurance & Family Deductions -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_taxer_light_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/taxer_ins_card_title"
+                        android:textColor="#141416"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txtBreakdownInsurance"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="#3F3F46"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        tools:text="-5,246,000 ₫ ↗" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="@string/str_deductions"
+                        android:textColor="#52525B"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/txtBreakdownDeductions"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="#141416"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        tools:text="37,400,000 ₫" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Tax Parameters Input Card (Gross Salary + Dependents + Calculate CTA) -->
+            <LinearLayout
+                android:id="@+id/cardTaxInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_taxer_dark_card"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/str_salary"
+                    android:textColor="#A1A1AA"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/edtSalary"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_taxer_input"
+                    android:hint="80000000"
+                    android:imeOptions="actionNext"
+                    android:inputType="number"
+                    android:maxLines="1"
+                    android:paddingHorizontal="14dp"
+                    android:text="80000000"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#6B7280"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <!-- Quick Presets -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -173,12 +381,12 @@
                         android:layout_height="32dp"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_skill_chip"
+                        android:background="@drawable/bg_taxer_pill"
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center"
                         android:text="15M"
-                        android:textColor="@color/login_accent"
+                        android:textColor="#E4E4E7"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
@@ -188,12 +396,12 @@
                         android:layout_height="32dp"
                         android:layout_marginHorizontal="3dp"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_skill_chip"
+                        android:background="@drawable/bg_taxer_pill"
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center"
                         android:text="30M"
-                        android:textColor="@color/login_accent"
+                        android:textColor="#E4E4E7"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
@@ -203,12 +411,12 @@
                         android:layout_height="32dp"
                         android:layout_marginHorizontal="3dp"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_skill_chip"
+                        android:background="@drawable/bg_taxer_pill"
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center"
                         android:text="50M"
-                        android:textColor="@color/login_accent"
+                        android:textColor="#E4E4E7"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
@@ -218,108 +426,94 @@
                         android:layout_height="32dp"
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_skill_chip"
+                        android:background="@drawable/bg_taxer_pill"
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center"
                         android:text="80M"
-                        android:textColor="@color/login_accent"
+                        android:textColor="#E4E4E7"
                         android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <!-- Dependents Section -->
-                <TextView
-                    android:id="@+id/lblDependents"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:letterSpacing="0.1"
-                    android:text="@string/str_dependents"
-                    android:textColor="@color/login_primary"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-
+                <!-- Dependents Row -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="16dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/lblDependents"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/str_dependents"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/str_dependents_note"
+                            android:textColor="#8E8E93"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
                     <TextView
                         android:id="@+id/btnDepMinus"
-                        android:layout_width="46dp"
-                        android:layout_height="46dp"
-                        android:background="@drawable/bg_tax_secondary_btn"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_taxer_pill"
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center"
                         android:text="\u2212"
-                        android:textColor="@color/login_text_primary"
-                        android:textSize="22sp"
+                        android:textColor="#FFFFFF"
+                        android:textSize="20sp"
                         android:textStyle="bold" />
 
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/tilDependents"
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="10dp"
-                        android:layout_weight="1"
-                        app:boxBackgroundColor="@color/login_input_bg"
-                        app:boxCornerRadiusBottomEnd="14dp"
-                        app:boxCornerRadiusBottomStart="14dp"
-                        app:boxCornerRadiusTopEnd="14dp"
-                        app:boxCornerRadiusTopStart="14dp"
-                        app:boxStrokeColor="@color/selector_login_input_stroke"
-                        app:boxStrokeWidth="1dp"
-                        app:boxStrokeWidthFocused="1.5dp"
-                        app:cursorColor="@color/login_primary">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/edtDependents"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:hint="@string/str_dependents_hint"
-                            android:imeOptions="actionDone"
-                            android:inputType="number"
-                            android:maxLines="1"
-                            android:paddingVertical="12dp"
-                            android:text="6"
-                            android:textColor="@color/login_text_primary"
-                            android:textColorHint="@color/login_text_hint"
-                            android:textSize="17sp"
-                            android:textStyle="bold" />
-                    </com.google.android.material.textfield.TextInputLayout>
+                    <EditText
+                        android:id="@+id/edtDependents"
+                        android:layout_width="50dp"
+                        android:layout_height="38dp"
+                        android:layout_marginHorizontal="6dp"
+                        android:background="@drawable/bg_taxer_input"
+                        android:gravity="center"
+                        android:imeOptions="actionDone"
+                        android:inputType="number"
+                        android:maxLines="1"
+                        android:text="6"
+                        android:textColor="#FFFFFF"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/btnDepPlus"
-                        android:layout_width="46dp"
-                        android:layout_height="46dp"
-                        android:background="@drawable/bg_tax_secondary_btn"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_taxer_pill"
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center"
                         android:text="+"
-                        android:textColor="@color/login_text_primary"
-                        android:textSize="22sp"
+                        android:textColor="#FFFFFF"
+                        android:textSize="20sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="@string/str_dependents_note"
-                    android:textColor="@color/login_text_secondary"
-                    android:textSize="11.5sp" />
-
-                <!-- Action Buttons -->
+                <!-- Action Buttons: Simple & Coral Full Topping -->
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="48dp"
                     android:layout_marginTop="18dp"
                     android:orientation="horizontal">
 
@@ -328,312 +522,30 @@
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_marginEnd="6dp"
-                        android:layout_weight="0.95"
-                        android:background="@drawable/bg_tax_secondary_btn"
+                        android:layout_weight="0.9"
+                        android:background="@drawable/bg_taxer_pill"
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center"
-                        android:letterSpacing="0.04"
-                        android:paddingHorizontal="8dp"
                         android:text="@string/str_tax_simple"
-                        android:textColor="@color/login_accent"
+                        android:textColor="#FFFFFF"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
-                    <com.google.android.material.card.MaterialCardView
+                    <TextView
                         android:id="@+id/btnTaxFull"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_marginStart="6dp"
-                        android:layout_weight="1.15"
+                        android:layout_weight="1.2"
+                        android:background="@drawable/bg_taxer_coral_btn"
                         android:clickable="true"
                         android:focusable="true"
-                        app:cardBackgroundColor="@android:color/transparent"
-                        app:cardCornerRadius="14dp"
-                        app:cardElevation="6dp"
-                        app:strokeWidth="0dp">
-
-                        <FrameLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/bg_btn_luxury_gold">
-
-                            <View
-                                android:id="@+id/viewTaxShimmer"
-                                android:layout_width="80dp"
-                                android:layout_height="110dp"
-                                android:layout_gravity="center_vertical|start"
-                                android:alpha="0.7"
-                                android:background="@drawable/bg_shimmer_beam"
-                                android:rotation="22"
-                                android:translationX="-130dp" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_gravity="center"
-                                android:letterSpacing="0.04"
-                                android:paddingHorizontal="8dp"
-                                android:text="@string/str_tax_full_topping"
-                                android:textColor="@color/login_text_on_gold"
-                                android:textSize="12sp"
-                                android:textStyle="bold" />
-                        </FrameLayout>
-                    </com.google.android.material.card.MaterialCardView>
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- Highlight Summary Card -->
-            <LinearLayout
-                android:id="@+id/cardTaxResult"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_tax_result_card"
-                android:elevation="12dp"
-                android:orientation="vertical"
-                android:padding="20dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:letterSpacing="0.1"
-                        android:text="@string/str_salary_net"
-                        android:textColor="@color/login_text_secondary"
-                        android:textSize="11sp"
+                        android:gravity="center"
+                        android:text="@string/str_tax_full_topping"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12.5sp"
                         android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvModeTag"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_luxury_badge"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="3dp"
-                        android:textColor="@color/login_accent"
-                        android:textSize="10sp"
-                        android:textStyle="bold"
-                        tools:text="FULL" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/txtNetSalary"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:textColor="#34D399"
-                    android:textSize="28sp"
-                    android:textStyle="bold"
-                    tools:text="70,583,000 ₫" />
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginVertical="14dp"
-                    android:background="@color/divider_color" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="6dp"
-                        android:layout_weight="1.35"
-                        android:background="@drawable/bg_stat_card"
-                        android:orientation="vertical"
-                        android:padding="12dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/str_tax_amount"
-                            android:textColor="@color/login_text_secondary"
-                            android:textSize="10.5sp" />
-
-                        <TextView
-                            android:id="@+id/txtTaxAmount"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:textColor="@color/login_error"
-                            android:textSize="16sp"
-                            android:textStyle="bold"
-                            tools:text="4,177,000 ₫" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
-                        android:layout_weight="0.85"
-                        android:background="@drawable/bg_stat_card"
-                        android:orientation="vertical"
-                        android:padding="12dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/tax_effective_rate"
-                            android:textColor="@color/login_text_secondary"
-                            android:textSize="10.5sp" />
-
-                        <TextView
-                            android:id="@+id/txtEffectiveRate"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:textColor="@color/login_accent"
-                            android:textSize="16sp"
-                            android:textStyle="bold"
-                            tools:text="5.2%" />
-                    </LinearLayout>
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- Detailed Breakdown Glass Card -->
-            <LinearLayout
-                android:id="@+id/cardTaxBreakdown"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/bg_glass_card"
-                android:elevation="8dp"
-                android:orientation="vertical"
-                android:padding="20dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:letterSpacing="0.12"
-                    android:text="@string/str_breakdown_title"
-                    android:textColor="@color/login_primary"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-
-                <!-- Row: Gross -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/tax_gross_label"
-                        android:textColor="@color/login_text_secondary"
-                        android:textSize="13sp" />
-
-                    <TextView
-                        android:id="@+id/txtBreakdownGross"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/login_text_primary"
-                        android:textSize="13.5sp"
-                        android:textStyle="bold"
-                        tools:text="80,000,000 ₫" />
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginVertical="10dp"
-                    android:background="@color/divider_color" />
-
-                <!-- Row: Insurance -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/str_insurance"
-                        android:textColor="@color/login_text_secondary"
-                        android:textSize="13sp" />
-
-                    <TextView
-                        android:id="@+id/txtBreakdownInsurance"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/login_text_primary"
-                        android:textSize="13.5sp"
-                        android:textStyle="bold"
-                        tools:text="-5,246,000 ₫" />
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginVertical="10dp"
-                    android:background="@color/divider_color" />
-
-                <!-- Row: Family Deductions -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/str_deductions"
-                        android:textColor="@color/login_text_secondary"
-                        android:textSize="13sp" />
-
-                    <TextView
-                        android:id="@+id/txtBreakdownDeductions"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/login_text_primary"
-                        android:textSize="13.5sp"
-                        android:textStyle="bold"
-                        tools:text="-37,400,000 ₫" />
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginVertical="10dp"
-                    android:background="@color/divider_color" />
-
-                <!-- Row: Taxable Income -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/str_taxable_income"
-                        android:textColor="@color/login_text_secondary"
-                        android:textSize="13sp" />
-
-                    <TextView
-                        android:id="@+id/txtBreakdownTaxable"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/login_accent"
-                        android:textSize="13.5sp"
-                        android:textStyle="bold"
-                        tools:text="37,354,000 ₫" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -641,15 +553,14 @@
             <TextView
                 android:id="@+id/btnClose"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_tax_close_btn"
+                android:layout_height="46dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_taxer_pill"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"
-                android:letterSpacing="0.12"
                 android:text="@string/str_close"
-                android:textColor="@color/login_error"
+                android:textColor="#E8644B"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 

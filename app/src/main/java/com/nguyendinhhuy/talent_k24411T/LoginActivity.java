@@ -2,11 +2,11 @@ package com.nguyendinhhuy.talent_k24411T;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.Editable;
+import android.text.InputType;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextWatcher;
@@ -16,22 +16,20 @@ import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.checkbox.MaterialCheckBox;
 import com.google.android.material.progressindicator.CircularProgressIndicator;
-import com.google.android.material.textfield.TextInputEditText;
-import com.google.android.material.textfield.TextInputLayout;
 import com.nguyendinhhuy.talent_k24411T.ui.LuxuryMotionController;
 
 public class LoginActivity extends AppCompatActivity {
@@ -39,19 +37,23 @@ public class LoginActivity extends AppCompatActivity {
     private static final String PREFS_NAME = "login_prefs";
     private static final String KEY_REMEMBER = "remember_me";
     private static final String KEY_SAVED_USERNAME = "saved_username";
+    private static final String KEY_REGISTERED_NAME = "registered_name";
+    private static final String KEY_REGISTERED_ACCOUNT = "registered_account";
+    private static final int COLOR_NEON_GREEN = Color.parseColor("#22E564");
 
     private LuxuryMotionController motion;
 
-    private View layoutTopBar, btnBackLogin, layoutLogo, viewLogoHalo, cardLogin, layoutDivider, layoutSocial;
-    private View btnGoogleLogin, btnFacebookLogin, viewShimmerBeam;
-    private MaterialCardView btnLogin;
+    private View btnBackLogin, layoutLogo, cardLogin, layoutFullName, layoutLoginOptions;
+    private View btnLogin, btnGoogleLogin, btnFacebookLogin, btnAppleLogin, btnInstagramLogin;
+    private ImageButton btnTogglePassword;
     private MaterialCheckBox cbRememberMe;
-    private TextView tvWelcome, tvSubtitle, tvForgotPassword, tvSignUp, tvLoginLabel;
-    private TextInputLayout tilUsername, tilPassword;
-    private TextInputEditText etUsername, etPassword;
+    private TextView tvAuthTitle, tvAuthSubtitle, tvAuthError, tvForgotPassword, tvSignUp, tvLoginLabel;
+    private EditText etFullName, etUsername, etPassword;
     private CircularProgressIndicator progressLogin;
 
-    private boolean isLoggingIn = false;
+    private boolean isSignUpMode = false;
+    private boolean isPasswordVisible = false;
+    private boolean isSubmitting = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -75,37 +77,46 @@ public class LoginActivity extends AppCompatActivity {
         motion = new LuxuryMotionController(this);
         initViews();
         restoreRememberedUser();
-        setupSignUpText();
-        setupInputFocusEffects();
         setupListeners();
-        startMotion();
+        applyMode(false, false);
+
+        motion.playEntrance(
+                layoutLogo,
+                new View[]{
+                        tvAuthTitle, tvAuthSubtitle, cardLogin,
+                        findViewById(R.id.layoutDivider),
+                        findViewById(R.id.layoutSocial),
+                        tvSignUp
+                },
+                new View[]{cardLogin}
+        );
     }
 
     private void initViews() {
-        layoutTopBar = findViewById(R.id.layoutTopBar);
         btnBackLogin = findViewById(R.id.btnBackLogin);
         layoutLogo = findViewById(R.id.layoutLogo);
-        viewLogoHalo = findViewById(R.id.viewLogoHalo);
-        tvWelcome = findViewById(R.id.tvWelcome);
-        tvSubtitle = findViewById(R.id.tvSubtitle);
+        tvAuthTitle = findViewById(R.id.tvAuthTitle);
+        tvAuthSubtitle = findViewById(R.id.tvAuthSubtitle);
 
         cardLogin = findViewById(R.id.cardLogin);
-        tilUsername = findViewById(R.id.tilUsername);
-        tilPassword = findViewById(R.id.tilPassword);
+        layoutFullName = findViewById(R.id.layoutFullName);
+        layoutLoginOptions = findViewById(R.id.layoutLoginOptions);
+        etFullName = findViewById(R.id.etFullName);
         etUsername = findViewById(R.id.etUsername);
         etPassword = findViewById(R.id.etPassword);
+        btnTogglePassword = findViewById(R.id.btnTogglePassword);
+        tvAuthError = findViewById(R.id.tvAuthError);
         cbRememberMe = findViewById(R.id.cbRememberMe);
         tvForgotPassword = findViewById(R.id.tvForgotPassword);
 
         btnLogin = findViewById(R.id.btnLogin);
-        viewShimmerBeam = findViewById(R.id.viewShimmerBeam);
         tvLoginLabel = findViewById(R.id.tvLoginLabel);
         progressLogin = findViewById(R.id.progressLogin);
 
-        layoutDivider = findViewById(R.id.layoutDivider);
-        layoutSocial = findViewById(R.id.layoutSocial);
         btnGoogleLogin = findViewById(R.id.btnGoogleLogin);
         btnFacebookLogin = findViewById(R.id.btnFacebookLogin);
+        btnAppleLogin = findViewById(R.id.btnAppleLogin);
+        btnInstagramLogin = findViewById(R.id.btnInstagramLogin);
         tvSignUp = findViewById(R.id.tvSignUp);
     }
 
@@ -133,76 +144,38 @@ public class LoginActivity extends AppCompatActivity {
         editor.apply();
     }
 
-    private void setupSignUpText() {
-        String normalText = getString(R.string.dont_have_account);
-        String highlightText = getString(R.string.sign_up_now);
-        String fullText = normalText + highlightText;
+    private void setupListeners() {
+        motion.bindTactilePress(0.95f, btnBackLogin, btnLogin, btnGoogleLogin, btnFacebookLogin, btnAppleLogin, btnInstagramLogin);
 
-        SpannableString spannable = new SpannableString(fullText);
-        int start = normalText.length();
-        int end = fullText.length();
+        btnBackLogin.setOnClickListener(v -> finish());
+        btnLogin.setOnClickListener(v -> handleSubmit());
 
-        int goldColor = ContextCompat.getColor(this, R.color.login_primary);
-        spannable.setSpan(new ForegroundColorSpan(goldColor), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        spannable.setSpan(new StyleSpan(Typeface.BOLD), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-
-        tvSignUp.setText(spannable);
-    }
-
-    private void setupInputFocusEffects() {
-        int goldColor = ContextCompat.getColor(this, R.color.login_primary);
-        int mutedColor = ContextCompat.getColor(this, R.color.login_text_secondary);
-
-        bindFocusEffect(etUsername, tilUsername, goldColor, mutedColor);
-        bindFocusEffect(etPassword, tilPassword, goldColor, mutedColor);
-
-        etUsername.addTextChangedListener(createErrorClearingWatcher(tilUsername));
-        etPassword.addTextChangedListener(createErrorClearingWatcher(tilPassword));
-    }
-
-    private void bindFocusEffect(TextInputEditText editText, TextInputLayout layout,
-                                 int activeColor, int inactiveColor) {
-        editText.setOnFocusChangeListener((v, hasFocus) -> {
-            int color = hasFocus ? activeColor : inactiveColor;
-            layout.setStartIconTintList(ColorStateList.valueOf(color));
-            layout.setEndIconTintList(ColorStateList.valueOf(color));
-            layout.animate()
-                    .scaleX(hasFocus ? 1.012f : 1f)
-                    .scaleY(hasFocus ? 1.012f : 1f)
-                    .setDuration(220L)
-                    .setInterpolator(motion.getSilkEaseOut())
-                    .start();
+        btnTogglePassword.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+            togglePasswordVisibility();
         });
-    }
 
-    private TextWatcher createErrorClearingWatcher(TextInputLayout layout) {
-        return new TextWatcher() {
+        TextWatcher clearErrorWatcher = new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
             }
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (layout.getError() != null) {
-                    layout.setError(null);
-                }
+                hideError();
             }
 
             @Override
             public void afterTextChanged(Editable s) {
             }
         };
-    }
-
-    private void setupListeners() {
-        motion.bindTactilePress(0.96f, btnBackLogin, btnLogin, btnGoogleLogin, btnFacebookLogin);
-
-        btnBackLogin.setOnClickListener(v -> finish());
-        btnLogin.setOnClickListener(v -> handleLogin());
+        etFullName.addTextChangedListener(clearErrorWatcher);
+        etUsername.addTextChangedListener(clearErrorWatcher);
+        etPassword.addTextChangedListener(clearErrorWatcher);
 
         etPassword.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_DONE) {
-                handleLogin();
+                handleSubmit();
                 return true;
             }
             return false;
@@ -212,99 +185,156 @@ public class LoginActivity extends AppCompatActivity {
                 Toast.makeText(this, R.string.msg_forgot_password_dev, Toast.LENGTH_SHORT).show()
         );
 
-        btnGoogleLogin.setOnClickListener(v -> {
-            v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-            Toast.makeText(this, R.string.msg_google_login_success, Toast.LENGTH_SHORT).show();
+        tvAuthSubtitle.setOnClickListener(v -> {
+            if (!isSignUpMode && !isSubmitting) {
+                v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                applyMode(true, true);
+            }
         });
 
-        btnFacebookLogin.setOnClickListener(v -> {
+        tvSignUp.setOnClickListener(v -> {
+            if (isSubmitting) return;
             v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-            Toast.makeText(this, R.string.msg_facebook_login_success, Toast.LENGTH_SHORT).show();
+            applyMode(!isSignUpMode, true);
         });
 
-        tvSignUp.setOnClickListener(v ->
-                Toast.makeText(this, R.string.msg_navigate_sign_up, Toast.LENGTH_SHORT).show()
-        );
+        btnGoogleLogin.setOnClickListener(v -> showSocialToast(v, R.string.msg_google_login_success));
+        btnFacebookLogin.setOnClickListener(v -> showSocialToast(v, R.string.msg_facebook_login_success));
+        btnAppleLogin.setOnClickListener(v -> showSocialToast(v, R.string.msg_apple_login_success));
+        btnInstagramLogin.setOnClickListener(v -> showSocialToast(v, R.string.msg_instagram_login_success));
     }
 
-    private void startMotion() {
-        motion.startAmbient(
-                findViewById(R.id.orbIndigo),
-                findViewById(R.id.orbGold),
-                findViewById(R.id.orbCyan),
-                viewLogoHalo
-        );
-        motion.playEntrance(
-                layoutLogo,
-                new View[]{layoutTopBar, tvWelcome, tvSubtitle, cardLogin, layoutDivider, layoutSocial, tvSignUp},
-                new View[]{cardLogin}
-        );
-        motion.startPeriodicShimmer(btnLogin, viewShimmerBeam, 1300L, 3600L, () -> !isLoggingIn);
+    private void showSocialToast(View v, int messageRes) {
+        v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+        Toast.makeText(this, messageRes, Toast.LENGTH_SHORT).show();
     }
 
-    private void handleLogin() {
-        if (isLoggingIn) return;
-
-        tilUsername.setError(null);
-        tilPassword.setError(null);
-
-        String username = etUsername.getText() != null ? etUsername.getText().toString().trim() : "";
-        String password = etPassword.getText() != null ? etPassword.getText().toString().trim() : "";
-
-        boolean hasError = false;
-        if (username.isEmpty()) {
-            tilUsername.setError(getString(R.string.login_empty_error));
-            hasError = true;
+    private void togglePasswordVisibility() {
+        isPasswordVisible = !isPasswordVisible;
+        int cursor = etPassword.getSelectionEnd();
+        if (isPasswordVisible) {
+            etPassword.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+            btnTogglePassword.setImageResource(R.drawable.ic_eye_open);
+        } else {
+            etPassword.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+            btnTogglePassword.setImageResource(R.drawable.ic_eye_closed);
         }
-        if (password.isEmpty()) {
-            tilPassword.setError(getString(R.string.login_empty_error));
-            hasError = true;
+        etPassword.setSelection(Math.max(0, cursor));
+    }
+
+    private void applyMode(boolean signUp, boolean animate) {
+        isSignUpMode = signUp;
+        hideError();
+
+        if (signUp) {
+            tvAuthTitle.setText(R.string.auth_signup_title);
+            tvAuthSubtitle.setText(R.string.auth_signup_subtitle);
+            layoutFullName.setVisibility(View.VISIBLE);
+            layoutLoginOptions.setVisibility(View.GONE);
+            tvLoginLabel.setText(R.string.auth_signup_btn);
+            setHighlightedPrompt(tvSignUp, getString(R.string.auth_already_have_account), getString(R.string.auth_login_action));
+        } else {
+            tvAuthTitle.setText(R.string.auth_login_title);
+            tvAuthSubtitle.setText(R.string.auth_login_subtitle);
+            layoutFullName.setVisibility(View.GONE);
+            layoutLoginOptions.setVisibility(View.VISIBLE);
+            tvLoginLabel.setText(R.string.auth_login_btn);
+            setHighlightedPrompt(tvSignUp, getString(R.string.dont_have_account), getString(R.string.auth_signup_action));
         }
 
-        if (hasError) {
-            cardLogin.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
-            motion.shake(cardLogin);
+        if (animate) {
+            cardLogin.setAlpha(0.75f);
+            cardLogin.setTranslationY(12f);
+            cardLogin.animate()
+                    .alpha(1f)
+                    .translationY(0f)
+                    .setDuration(220L)
+                    .setInterpolator(motion.getSilkEaseOut())
+                    .start();
+        }
+    }
+
+    private void setHighlightedPrompt(TextView target, String prefix, String action) {
+        String fullText = prefix + " " + action.trim();
+        SpannableString spannable = new SpannableString(fullText);
+        int start = fullText.length() - action.trim().length();
+        spannable.setSpan(new ForegroundColorSpan(COLOR_NEON_GREEN), start, fullText.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        spannable.setSpan(new StyleSpan(Typeface.BOLD), start, fullText.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        target.setText(spannable);
+    }
+
+    private void handleSubmit() {
+        if (isSubmitting) return;
+        hideError();
+
+        String fullName = etFullName.getText().toString().trim();
+        String account = etUsername.getText().toString().trim();
+        String password = etPassword.getText().toString().trim();
+
+        if (isSignUpMode && fullName.isEmpty()) {
+            showError(getString(R.string.auth_name_empty_error));
+            return;
+        }
+        if (account.isEmpty() || password.isEmpty()) {
+            showError(getString(R.string.login_empty_error));
+            return;
+        }
+        if (isSignUpMode && password.length() < 6) {
+            showError(getString(R.string.auth_password_short_error));
             return;
         }
 
-        saveRememberedUser(username);
-        isLoggingIn = true;
+        isSubmitting = true;
         hideKeyboard();
-        setLoginLoadingState(true);
+        setLoadingState(true);
 
-        motion.postDelayed(() -> {
-            if (isFinishing() || isDestroyed()) return;
-            Toast.makeText(this, getString(R.string.login_success), Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-            startActivity(intent);
-            finish();
-        }, 600L);
+        if (isSignUpMode) {
+            getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit()
+                    .putString(KEY_REGISTERED_NAME, fullName)
+                    .putString(KEY_REGISTERED_ACCOUNT, account)
+                    .apply();
+
+            motion.postDelayed(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                isSubmitting = false;
+                setLoadingState(false);
+                Toast.makeText(this, R.string.auth_signup_success, Toast.LENGTH_SHORT).show();
+                etPassword.setText("");
+                applyMode(false, true);
+            }, 550L);
+        } else {
+            saveRememberedUser(account);
+            motion.postDelayed(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                Toast.makeText(this, R.string.login_success, Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+                startActivity(intent);
+                finish();
+            }, 550L);
+        }
     }
 
-    private void setLoginLoadingState(boolean loading) {
+    private void showError(String message) {
+        tvAuthError.setText(message);
+        tvAuthError.setVisibility(View.VISIBLE);
+        cardLogin.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+        motion.shake(cardLogin);
+    }
+
+    private void hideError() {
+        if (tvAuthError.getVisibility() == View.VISIBLE) {
+            tvAuthError.setVisibility(View.GONE);
+        }
+    }
+
+    private void setLoadingState(boolean loading) {
         btnLogin.setEnabled(!loading);
         if (loading) {
-            tvLoginLabel.animate()
-                    .alpha(0f)
-                    .scaleX(0.85f)
-                    .scaleY(0.85f)
-                    .setDuration(180L)
-                    .withEndAction(() -> {
-                        tvLoginLabel.setVisibility(View.INVISIBLE);
-                        progressLogin.setAlpha(0f);
-                        progressLogin.setVisibility(View.VISIBLE);
-                        progressLogin.animate()
-                                .alpha(1f)
-                                .setDuration(200L)
-                                .start();
-                    })
-                    .start();
+            tvLoginLabel.setVisibility(View.INVISIBLE);
+            progressLogin.setVisibility(View.VISIBLE);
         } else {
             progressLogin.setVisibility(View.GONE);
             tvLoginLabel.setVisibility(View.VISIBLE);
-            tvLoginLabel.setAlpha(1f);
-            tvLoginLabel.setScaleX(1f);
-            tvLoginLabel.setScaleY(1f);
         }
     }
 

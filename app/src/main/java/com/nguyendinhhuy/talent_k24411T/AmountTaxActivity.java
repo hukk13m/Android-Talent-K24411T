@@ -78,13 +78,13 @@ public class AmountTaxActivity extends AppCompatActivity {
                 null,
                 new View[]{
                         findViewById(R.id.layoutTopBar),
+                        cardTaxInput,
                         cardTaxResult,
                         taxChartView,
                         cardTaxBreakdown,
-                        cardTaxInput,
                         btnClose
                 },
-                new View[]{cardTaxResult, cardTaxBreakdown, cardTaxInput}
+                new View[]{cardTaxInput, cardTaxResult, cardTaxBreakdown}
         );
 
         calculate(true, false);

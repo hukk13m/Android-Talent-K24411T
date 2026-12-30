@@ -128,4 +128,37 @@
     <string name="menu_simple_math">Phép tính đơn giản</string>
     <string name="menu_about_us">Giới thiệu (About Us)</string>
 
+    <!-- Smart Taxer UI Strings -->
+    <string name="taxer_greeting">Xin chào buổi sáng</string>
+    <string name="taxer_user_wave">Nguyễn Đình Huy 👋</string>
+    <string name="taxer_net_income">Thu nhập thực nhận (Net)</string>
+    <string name="taxer_tax_summary">Thuế TNCN phải nộp</string>
+    <string name="taxer_take_home_label">Tỷ lệ thu nhập thực nhận</string>
+    <string name="taxer_pit_card_title">Thuế TNCN</string>
+    <string name="taxer_ins_card_title">Bảo hiểm 10.5%</string>
+
+    <!-- Neon Green Auth (Login & Sign Up) Strings -->
+    <string name="auth_login_title">Đăng nhập</string>
+    <string name="auth_login_subtitle">Người mới? [Đăng ký] để bắt đầu ngay.</string>
+    <string name="auth_signup_title">Đăng ký</string>
+    <string name="auth_signup_subtitle">Tạo tài khoản mới để bắt đầu trải nghiệm</string>
+    <string name="auth_your_name_label">Họ và tên</string>
+    <string name="auth_your_name_hint">Nhập họ và tên của bạn</string>
+    <string name="auth_email_phone_label">Email hoặc Số điện thoại</string>
+    <string name="auth_email_phone_hint">Email hoặc Số điện thoại</string>
+    <string name="auth_password_hint">Nhập mật khẩu tại đây</string>
+    <string name="auth_login_btn">Đăng nhập</string>
+    <string name="auth_signup_btn">Đăng ký</string>
+    <string name="auth_or">Hoặc</string>
+    <string name="auth_already_have_account">Đã có tài khoản?</string>
+    <string name="auth_login_action">Đăng nhập</string>
+    <string name="auth_signup_action">Đăng ký</string>
+    <string name="auth_name_empty_error">Vui lòng nhập họ và tên của bạn!</string>
+    <string name="auth_password_short_error">Mật khẩu phải có ít nhất 6 ký tự!</string>
+    <string name="auth_signup_success">Tạo tài khoản thành công! Hãy đăng nhập ngay.</string>
+    <string name="social_apple">Apple</string>
+    <string name="social_instagram">Instagram</string>
+    <string name="msg_apple_login_success">Đăng nhập Apple thành công!</string>
+    <string name="msg_instagram_login_success">Đăng nhập Instagram thành công!</string>
+
 </resources>

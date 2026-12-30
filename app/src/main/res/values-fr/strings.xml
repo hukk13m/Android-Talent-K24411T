@@ -127,4 +127,37 @@
     <string name="menu_bmi">Calculatrice IMC</string>
     <string name="menu_simple_math">Calcul simple</string>
     <string name="menu_about_us">À propos</string>
+
+    <!-- Smart Taxer UI Strings -->
+    <string name="taxer_greeting">Bonjour</string>
+    <string name="taxer_user_wave">Nguyễn Đình Huy 👋</string>
+    <string name="taxer_net_income">Revenu net</string>
+    <string name="taxer_tax_summary">Impôt dû</string>
+    <string name="taxer_take_home_label">Part du revenu net</string>
+    <string name="taxer_pit_card_title">Impôt PIT</string>
+    <string name="taxer_ins_card_title">Assurance 10.5%</string>
+
+    <!-- Neon Green Auth (Login & Sign Up) Strings -->
+    <string name="auth_login_title">Connexion</string>
+    <string name="auth_login_subtitle">Nouveau ici ? [S\'inscrire] pour commencer.</string>
+    <string name="auth_signup_title">Inscription</string>
+    <string name="auth_signup_subtitle">Créez votre compte pour commencer</string>
+    <string name="auth_your_name_label">Votre nom</string>
+    <string name="auth_your_name_hint">Votre nom</string>
+    <string name="auth_email_phone_label">E-mail ou téléphone</string>
+    <string name="auth_email_phone_hint">E-mail ou téléphone</string>
+    <string name="auth_password_hint">Entrez le mot de passe</string>
+    <string name="auth_login_btn">Connexion</string>
+    <string name="auth_signup_btn">S\'inscrire</string>
+    <string name="auth_or">Ou</string>
+    <string name="auth_already_have_account">Déjà un compte ?</string>
+    <string name="auth_login_action">Connexion</string>
+    <string name="auth_signup_action">S\'inscrire</string>
+    <string name="auth_name_empty_error">Veuillez saisir votre nom !</string>
+    <string name="auth_password_short_error">Le mot de passe doit contenir au moins 6 caractères !</string>
+    <string name="auth_signup_success">Compte créé ! Connectez-vous maintenant.</string>
+    <string name="social_apple">Apple</string>
+    <string name="social_instagram">Instagram</string>
+    <string name="msg_apple_login_success">Connexion Apple réussie !</string>
+    <string name="msg_instagram_login_success">Connexion Instagram réussie !</string>
 </resources>

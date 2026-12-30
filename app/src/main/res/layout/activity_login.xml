@@ -5,38 +5,9 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_login_luxury"
+    android:background="#131515"
     tools:context=".LoginActivity">
 
-    <!-- Ambient Luxury Aurora Glow Orbs -->
-    <View
-        android:id="@+id/orbIndigo"
-        android:layout_width="320dp"
-        android:layout_height="320dp"
-        android:layout_gravity="top|start"
-        android:layout_marginStart="-110dp"
-        android:layout_marginTop="-90dp"
-        android:background="@drawable/bg_orb_indigo" />
-
-    <View
-        android:id="@+id/orbGold"
-        android:layout_width="280dp"
-        android:layout_height="280dp"
-        android:layout_gravity="top|end"
-        android:layout_marginTop="40dp"
-        android:layout_marginEnd="-110dp"
-        android:background="@drawable/bg_orb_gold" />
-
-    <View
-        android:id="@+id/orbCyan"
-        android:layout_width="260dp"
-        android:layout_height="260dp"
-        android:layout_gravity="bottom|start"
-        android:layout_marginStart="-70dp"
-        android:layout_marginBottom="-80dp"
-        android:background="@drawable/bg_orb_cyan" />
-
-    <!-- Scrollable Foreground Content -->
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollContainer"
         android:layout_width="match_parent"
@@ -45,232 +16,216 @@
         android:fillViewport="true"
         android:overScrollMode="never">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
+            android:id="@+id/authRootColumn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingHorizontal="22dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
             android:paddingTop="14dp"
-            android:paddingBottom="28dp">
+            android:paddingBottom="32dp">
 
-            <!-- Subtle Top Bar with Back & Info -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/layoutTopBar"
-                android:layout_width="0dp"
-                android:layout_height="44dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+            <!-- Subtle Top Back Row -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp">
 
                 <ImageButton
                     android:id="@+id/btnBackLogin"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:background="@drawable/bg_circle_glass_btn"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_gravity="start|center_vertical"
+                    android:background="@drawable/bg_auth_social_tile"
                     android:contentDescription="@string/about_btn_back"
-                    android:padding="10dp"
+                    android:padding="9dp"
                     android:scaleType="centerInside"
-                    android:src="@drawable/ic_back_arrow"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    android:src="@drawable/ic_back_arrow" />
+            </FrameLayout>
 
-                <TextView
-                    android:id="@+id/tvBadge"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_luxury_badge"
-                    android:letterSpacing="0.16"
-                    android:paddingHorizontal="14dp"
-                    android:paddingVertical="5dp"
-                    android:text="@string/login_badge"
-                    android:textColor="@color/login_accent"
-                    android:textSize="10sp"
-                    android:textStyle="bold"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Sculpted Emblem with Breathing Aura Halo -->
+            <!-- Circular Neon Green Brand Emblem (Matches Image 2) -->
             <FrameLayout
                 android:id="@+id/layoutLogo"
-                android:layout_width="108dp"
-                android:layout_height="108dp"
-                android:layout_marginTop="10dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/layoutTopBar">
-
-                <View
-                    android:id="@+id/viewLogoHalo"
-                    android:layout_width="108dp"
-                    android:layout_height="108dp"
-                    android:layout_gravity="center"
-                    android:background="@drawable/bg_logo_halo" />
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_auth_logo_circle">
 
                 <ImageView
                     android:id="@+id/imgLogo"
-                    android:layout_width="74dp"
-                    android:layout_height="74dp"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/bg_logo_circle"
                     android:contentDescription="@string/app_name"
-                    android:elevation="8dp"
-                    android:padding="18dp"
-                    android:src="@drawable/ic_lock_header" />
+                    android:src="@drawable/ic_auth_logo_green" />
             </FrameLayout>
 
-            <!-- Editorial Headline -->
+            <!-- Title: Login / Sign up -->
             <TextView
-                android:id="@+id/tvWelcome"
-                android:layout_width="0dp"
+                android:id="@+id/tvAuthTitle"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="18dp"
                 android:fontFamily="sans-serif-medium"
-                android:gravity="center"
-                android:letterSpacing="-0.02"
-                android:text="@string/login_welcome"
-                android:textColor="@color/login_text_primary"
-                android:textSize="28sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/layoutLogo" />
+                android:text="@string/auth_login_title"
+                android:textColor="#FFFFFF"
+                android:textSize="26sp"
+                android:textStyle="bold" />
 
+            <!-- Subtitle -->
             <TextView
-                android:id="@+id/tvSubtitle"
-                android:layout_width="0dp"
+                android:id="@+id/tvAuthSubtitle"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="8dp"
                 android:gravity="center"
-                android:lineSpacingExtra="2dp"
-                android:text="@string/login_subtitle"
-                android:textColor="@color/login_text_secondary"
-                android:textSize="13.5sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvWelcome" />
+                android:text="@string/auth_login_subtitle"
+                android:textColor="#9BA1A1"
+                android:textSize="13.5sp" />
 
-            <!-- Frosted Glass Login Card -->
+            <!-- Form Container -->
             <LinearLayout
                 android:id="@+id/cardLogin"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:background="@drawable/bg_glass_card"
-                android:elevation="12dp"
-                android:orientation="vertical"
-                android:paddingHorizontal="20dp"
-                android:paddingTop="18dp"
-                android:paddingBottom="22dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvSubtitle">
+                android:layout_marginTop="28dp"
+                android:orientation="vertical">
 
-                <!-- Luminous Golden Top Hairline -->
-                <View
-                    android:layout_width="96dp"
-                    android:layout_height="2dp"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginBottom="18dp"
-                    android:background="@drawable/bg_card_top_accent" />
-
-                <!-- Username / Email Input -->
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilUsername"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                <!-- Your Name (Shown only in Sign up mode) -->
+                <LinearLayout
+                    android:id="@+id/layoutFullName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/username_label"
-                    android:textColorHint="@color/login_text_secondary"
-                    app:boxBackgroundColor="@color/login_input_bg"
-                    app:boxCornerRadiusBottomEnd="16dp"
-                    app:boxCornerRadiusBottomStart="16dp"
-                    app:boxCornerRadiusTopEnd="16dp"
-                    app:boxCornerRadiusTopStart="16dp"
-                    app:boxStrokeColor="@color/selector_login_input_stroke"
-                    app:boxStrokeErrorColor="@color/login_error"
-                    app:boxStrokeWidth="1dp"
-                    app:boxStrokeWidthFocused="1.5dp"
-                    app:cursorColor="@color/login_primary"
-                    app:endIconMode="clear_text"
-                    app:endIconTint="@color/login_text_secondary"
-                    app:errorTextColor="@color/login_error"
-                    app:hintTextColor="@color/login_primary"
-                    app:startIconDrawable="@drawable/ic_person"
-                    app:startIconTint="@color/login_text_secondary">
+                    android:layout_marginBottom="16dp"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    tools:visibility="visible">
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etUsername"
-                        android:layout_width="match_parent"
+                    <TextView
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/auth_your_name_label"
+                        android:textColor="#F4F6F6"
+                        android:textSize="13.5sp" />
+
+                    <EditText
+                        android:id="@+id/etFullName"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_auth_input"
+                        android:hint="@string/auth_your_name_hint"
                         android:imeOptions="actionNext"
-                        android:inputType="textEmailAddress"
+                        android:inputType="textPersonName"
                         android:maxLines="1"
-                        android:paddingVertical="15dp"
-                        android:textColor="@color/login_text_primary"
-                        android:textColorHint="@color/login_text_hint"
-                        android:textSize="15sp" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:paddingHorizontal="14dp"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#767D7D"
+                        android:textSize="14sp" />
+                </LinearLayout>
 
-                <!-- Password Input -->
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilPassword"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                    android:layout_width="match_parent"
+                <!-- Email or Phone -->
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:hint="@string/password_label"
-                    android:textColorHint="@color/login_text_secondary"
-                    app:boxBackgroundColor="@color/login_input_bg"
-                    app:boxCornerRadiusBottomEnd="16dp"
-                    app:boxCornerRadiusBottomStart="16dp"
-                    app:boxCornerRadiusTopEnd="16dp"
-                    app:boxCornerRadiusTopStart="16dp"
-                    app:boxStrokeColor="@color/selector_login_input_stroke"
-                    app:boxStrokeErrorColor="@color/login_error"
-                    app:boxStrokeWidth="1dp"
-                    app:boxStrokeWidthFocused="1.5dp"
-                    app:cursorColor="@color/login_primary"
-                    app:endIconMode="password_toggle"
-                    app:endIconTint="@color/login_text_secondary"
-                    app:errorTextColor="@color/login_error"
-                    app:hintTextColor="@color/login_primary"
-                    app:startIconDrawable="@drawable/ic_lock"
-                    app:startIconTint="@color/login_text_secondary">
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/auth_email_phone_label"
+                    android:textColor="#F4F6F6"
+                    android:textSize="13.5sp" />
 
-                    <com.google.android.material.textfield.TextInputEditText
+                <EditText
+                    android:id="@+id/etUsername"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_auth_input"
+                    android:hint="@string/auth_email_phone_hint"
+                    android:imeOptions="actionNext"
+                    android:inputType="textEmailAddress"
+                    android:maxLines="1"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#767D7D"
+                    android:textSize="14sp" />
+
+                <!-- Password -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/password_label"
+                    android:textColor="#F4F6F6"
+                    android:textSize="13.5sp" />
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp">
+
+                    <EditText
                         android:id="@+id/etPassword"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_auth_input"
+                        android:hint="@string/auth_password_hint"
                         android:imeOptions="actionDone"
                         android:inputType="textPassword"
                         android:maxLines="1"
-                        android:paddingVertical="15dp"
-                        android:textColor="@color/login_text_primary"
-                        android:textColorHint="@color/login_text_hint"
-                        android:textSize="15sp" />
-                </com.google.android.material.textfield.TextInputLayout>
+                        android:paddingStart="14dp"
+                        android:paddingEnd="46dp"
+                        android:textColor="#FFFFFF"
+                        android:textColorHint="#767D7D"
+                        android:textSize="14sp" />
 
-                <!-- Remember Me & Forgot Password -->
-                <androidx.constraintlayout.widget.ConstraintLayout
+                    <ImageButton
+                        android:id="@+id/btnTogglePassword"
+                        android:layout_width="42dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="end|center_vertical"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/password_label"
+                        android:padding="10dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_eye_closed" />
+                </FrameLayout>
+
+                <!-- Inline Validation Message -->
+                <TextView
+                    android:id="@+id/tvAuthError"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp">
+                    android:layout_marginTop="8dp"
+                    android:textColor="#FB7185"
+                    android:textSize="12.5sp"
+                    android:visibility="gone"
+                    tools:text="Please fill in all fields!"
+                    tools:visibility="visible" />
+
+                <!-- Remember Me & Forget Password (Shown in Login mode) -->
+                <LinearLayout
+                    android:id="@+id/layoutLoginOptions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <com.google.android.material.checkbox.MaterialCheckBox
                         android:id="@+id/cbRememberMe"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:minHeight="40dp"
+                        android:minHeight="38dp"
                         android:text="@string/remember_me"
-                        android:textColor="@color/login_text_secondary"
+                        android:textColor="#9BA1A1"
                         android:textSize="13sp"
-                        app:buttonTint="@color/login_primary"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:buttonTint="#22E564" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
 
                     <TextView
                         android:id="@+id/tvForgotPassword"
@@ -279,193 +234,169 @@
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:clickable="true"
                         android:focusable="true"
-                        android:paddingHorizontal="6dp"
-                        android:paddingVertical="8dp"
+                        android:paddingVertical="6dp"
                         android:text="@string/forgot_password"
-                        android:textColor="@color/login_primary"
+                        android:textColor="#22E564"
                         android:textSize="13sp"
-                        android:textStyle="bold"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                        android:textStyle="bold" />
+                </LinearLayout>
 
-                <!-- Luxury Metallic Gold CTA Button with Shimmer Sweep & Inline Loader -->
-                <com.google.android.material.card.MaterialCardView
+                <!-- Primary Neon Green Button -->
+                <FrameLayout
                     android:id="@+id/btnLogin"
                     android:layout_width="match_parent"
-                    android:layout_height="54dp"
-                    android:layout_marginTop="16dp"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/bg_auth_green_btn"
                     android:clickable="true"
-                    android:focusable="true"
-                    app:cardBackgroundColor="@android:color/transparent"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="8dp"
-                    app:strokeWidth="0dp">
+                    android:focusable="true">
 
-                    <FrameLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:background="@drawable/bg_btn_luxury_gold">
+                    <TextView
+                        android:id="@+id/tvLoginLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/auth_login_btn"
+                        android:textColor="#09180D"
+                        android:textSize="15.5sp"
+                        android:textStyle="bold" />
 
-                        <View
-                            android:id="@+id/viewShimmerBeam"
-                            android:layout_width="90dp"
-                            android:layout_height="120dp"
-                            android:layout_gravity="center_vertical|start"
-                            android:alpha="0.75"
-                            android:background="@drawable/bg_shimmer_beam"
-                            android:rotation="22"
-                            android:translationX="-140dp" />
-
-                        <TextView
-                            android:id="@+id/tvLoginLabel"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:letterSpacing="0.12"
-                            android:text="@string/btn_login"
-                            android:textColor="@color/login_text_on_gold"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <com.google.android.material.progressindicator.CircularProgressIndicator
-                            android:id="@+id/progressLogin"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:indeterminate="true"
-                            android:visibility="gone"
-                            app:indicatorColor="@color/login_text_on_gold"
-                            app:indicatorSize="24dp"
-                            app:trackThickness="3dp" />
-                    </FrameLayout>
-                </com.google.android.material.card.MaterialCardView>
+                    <com.google.android.material.progressindicator.CircularProgressIndicator
+                        android:id="@+id/progressLogin"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:indeterminate="true"
+                        android:visibility="gone"
+                        app:indicatorColor="#09180D"
+                        app:indicatorSize="22dp"
+                        app:trackThickness="3dp" />
+                </FrameLayout>
             </LinearLayout>
 
-            <!-- Gradient-Faded Divider -->
+            <!-- Divider: ─── Or ─── -->
             <LinearLayout
                 android:id="@+id/layoutDivider"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="22dp"
                 android:gravity="center_vertical"
-                android:orientation="horizontal"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/cardLogin">
+                android:orientation="horizontal">
 
                 <View
                     android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_divider_fade_left" />
+                    android:background="#2A2E2E" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:letterSpacing="0.06"
                     android:paddingHorizontal="14dp"
-                    android:text="@string/or_connect_with"
-                    android:textColor="@color/login_text_secondary"
-                    android:textSize="12sp" />
+                    android:text="@string/auth_or"
+                    android:textColor="#E5E7EB"
+                    android:textSize="13sp" />
 
                 <View
                     android:layout_width="0dp"
                     android:layout_height="1dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_divider_fade_right" />
+                    android:background="#2A2E2E" />
             </LinearLayout>
 
-            <!-- Frosted Social Login Buttons -->
+            <!-- 4 Square Social Icon Tiles: Google, Facebook, Apple, Instagram -->
             <LinearLayout
                 android:id="@+id/layoutSocial"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:orientation="horizontal"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/layoutDivider">
+                android:layout_marginTop="18dp"
+                android:gravity="center"
+                android:orientation="horizontal">
 
-                <!-- Google Login Pill -->
-                <LinearLayout
+                <FrameLayout
                     android:id="@+id/btnGoogleLogin"
-                    android:layout_width="0dp"
-                    android:layout_height="50dp"
-                    android:layout_marginEnd="8dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_social_pill"
+                    android:layout_width="54dp"
+                    android:layout_height="46dp"
+                    android:layout_marginHorizontal="6dp"
+                    android:background="@drawable/bg_auth_social_tile"
                     android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:orientation="horizontal">
+                    android:focusable="true">
 
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
                         android:contentDescription="@string/social_google"
                         android:src="@drawable/ic_google" />
+                </FrameLayout>
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
-                        android:text="@string/social_google"
-                        android:textColor="@color/login_text_primary"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <!-- Facebook Login Pill -->
-                <LinearLayout
+                <FrameLayout
                     android:id="@+id/btnFacebookLogin"
-                    android:layout_width="0dp"
-                    android:layout_height="50dp"
-                    android:layout_marginStart="8dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_social_pill"
+                    android:layout_width="54dp"
+                    android:layout_height="46dp"
+                    android:layout_marginHorizontal="6dp"
+                    android:background="@drawable/bg_auth_social_tile"
                     android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:orientation="horizontal">
+                    android:focusable="true">
 
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
                         android:contentDescription="@string/social_facebook"
                         android:src="@drawable/ic_facebook" />
+                </FrameLayout>
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
-                        android:text="@string/social_facebook"
-                        android:textColor="@color/login_text_primary"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
+                <FrameLayout
+                    android:id="@+id/btnAppleLogin"
+                    android:layout_width="54dp"
+                    android:layout_height="46dp"
+                    android:layout_marginHorizontal="6dp"
+                    android:background="@drawable/bg_auth_social_tile"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/social_apple"
+                        android:src="@drawable/ic_apple" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/btnInstagramLogin"
+                    android:layout_width="54dp"
+                    android:layout_height="46dp"
+                    android:layout_marginHorizontal="6dp"
+                    android:background="@drawable/bg_auth_social_tile"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/social_instagram"
+                        android:src="@drawable/ic_instagram" />
+                </FrameLayout>
             </LinearLayout>
 
-            <!-- Footer Sign Up Link -->
+            <!-- Bottom Mode Switch Link -->
             <TextView
                 android:id="@+id/tvSignUp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="24dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:focusable="true"
-                android:padding="10dp"
-                android:textColor="@color/login_text_secondary"
-                android:textSize="14sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/layoutSocial"
-                app:layout_constraintVertical_bias="1.0"
-                tools:text="Chưa có tài khoản? Đăng ký ngay" />
+                android:padding="8dp"
+                android:textColor="#9BA1A1"
+                android:textSize="13.5sp"
+                tools:text="Already have an Account? Login" />
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </FrameLayout>

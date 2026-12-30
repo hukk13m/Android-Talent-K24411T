@@ -1,15 +1,15 @@
-# Login Customization App (Luxury Obsidian & Gold)
+# Login & Sign Up Customization App (Neon Green Dark UI)
 
 - **Student:** Nguyễn Đình Huy (`K244111403`)
 - **Branch:** `login-customization` (Launches directly into `LoginActivity`)
 
 ## Features
-- Custom Luxury Obsidian Midnight & Champagne Gold glassmorphism UI (`activity_login.xml`) with floating aurora orbs, breathing golden logo halo, frosted glass card with luminous top hairline, and metallic gold shimmer CTA button.
-- Shared `ui/LuxuryMotionController.java` lifecycle-aware animation module (ambient float, halo pulse, tactile spring press, staggered entrance, periodic shimmer sweep, validation error shake).
-- Interactive form UX: dynamic focus tinting & scaling, clear-text username field, password visibility toggle, Remember Me persistence via `SharedPreferences`, inline progress loader, and social login pills (Google / Facebook).
+- **Minimal Neon Green Dark UI:** Matte charcoal background (`#131515`), circular dark brand emblem with neon green sync logo (`#22E564`), top-labeled flat dark inputs with neon green focus state, and high-contrast `#22E564` primary CTA button.
+- **Seamless Login ↔ Sign Up Switching:** Single fluid screen supporting both **Login** (`Email or Phone`, `Password`, `Remember Me`, `Forget password`) and **Sign up** (`Your Name`, `Email or Phone`, `Password` with validation and account creation saved via `SharedPreferences`).
+- **Interactive UX:** Custom eye visibility toggle (`ic_eye_open` / `ic_eye_closed`), tactile press & error shake feedback (`LuxuryMotionController`), inline loading spinner, and 4 square rounded social tiles (**Google**, **Facebook**, **Apple**, **Instagram**).
 - Multi-language support (`en`, `vi`, `fr`).
 
 ## Key Files
 - `app/src/main/java/com/nguyendinhhuy/talent_k24411T/LoginActivity.java`
-- `app/src/main/java/com/nguyendinhhuy/talent_k24411T/ui/LuxuryMotionController.java`
 - `app/src/main/res/layout/activity_login.xml`
+- `app/src/main/java/com/nguyendinhhuy/talent_k24411T/ui/LuxuryMotionController.java`
